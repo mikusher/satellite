@@ -1,13 +1,113 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Satellite Project</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-gH2yIJqKdNHPEq0n4Mqa/HGKIhSkIHeL5AyhkYV8i59U5AR6csBvApHHNl/vI1Bx" crossorigin="anonymous">
-  </head>
-  <body>
-    <h1>Satellite Project</h1>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-A3rJD856KowSb7dwlZdYEkO39Gagi7vIsF0jrRAoQmDKKtQBHUuLZ9AsSv4jD4Xa" crossorigin="anonymous"></script>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081322">
+  <title>Satellite — Control what leaves your Java application</title>
+  <meta name="description" content="Open-source Java library for typed dynamic data and explicit application egress policies. Build from source and try the verified quickstart.">
+  <link rel="canonical" href="https://mikusher.github.io/satellite/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Satellite — Control what leaves your Java application">
+  <meta property="og:description" content="Typed dynamic data and application egress policies for Java. MIT licensed, currently in development.">
+  <meta property="og:url" content="https://mikusher.github.io/satellite/">
+  <meta property="og:image" content="https://mikusher.github.io/satellite/assets/social-preview.png">
+  <meta property="og:image:alt" content="Satellite logo and example policy decisions: allow a user ID, redact an email, deny a credential.">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/landing.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="Satellite home"><img src="assets/logo.svg" alt="" width="44" height="44"><span>satellite<span class="brand-dot">.</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#how">How it works</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="#docs">Docs</a>
+        <a class="nav-github" href="https://github.com/mikusher/satellite">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> Open source for Java · Development preview</p>
+        <h1 id="hero-title">Control what <span>leaves</span> your Java application.</h1>
+        <p class="hero-description">Give application data explicit classifications and decide what its representation may contain at each output boundary: logs, traces, JSON and caller-managed network or storage output.</p>
+        <div class="actions">
+          <a class="button primary" href="#quickstart">Try the quickstart <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="https://github.com/mikusher/satellite">View source <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="facts" aria-label="Project details"><li>Java 11+</li><li>MIT license</li><li>Build from source</li></ul>
+      </div>
+      <figure class="decision-panel" aria-labelledby="example-caption">
+        <div class="panel-top"><span><span class="status-dot"></span> Example policy evaluation</span><span class="panel-chip">LOG · request-log</span></div>
+        <div class="panel-content">
+          <div class="panel-label">CLASSIFIED INPUT</div>
+          <div class="decision" aria-label="Public user ID, allow"><div><code>user.id</code><span>PUBLIC</span></div><code class="allow">ALLOW</code></div>
+          <div class="decision" aria-label="Confidential email, redact"><div><code>user.email</code><span>CONFIDENTIAL</span></div><code class="redact">REDACT</code></div>
+          <div class="decision" aria-label="Restricted credential, deny"><div><code>auth.token</code><span>RESTRICTED · CREDENTIAL</span></div><code class="deny">DENY</code></div>
+          <div class="output-heading"><span class="panel-label">APPROVED OUTPUT</span><span class="arrow-down" aria-hidden="true">↓</span></div>
+          <pre class="output"><code><span class="ac">{</span>
+  <span class="key">user.id</span>: <span class="allow">user-123</span>
+  <span class="key">user.email</span>: <span class="redact">[REDACTED]</span>
+<span class="ac">}</span></code></pre>
+        </div>
+        <figcaption id="example-caption">Illustration of the default log policy with synthetic values. The credential is omitted.</figcaption>
+      </figure>
+    </section>
+    <div class="integration-bar">
+      <div class="shell integration-inner"><span>Supported adapters</span><b>SLF4J</b><b>Jackson</b><b>OpenTelemetry</b><a href="https://github.com/mikusher/satellite/blob/master/docs/architecture.md">Explore the modules <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <section id="how" class="shell section" aria-labelledby="how-title">
+      <div class="section-heading"><p class="eyebrow">HOW IT WORKS</p><h2 id="how-title">Make the output boundary explicit.</h2><p>Satellite separates flexible application data from policy evaluation. Applications choose which outputs to send through the processor or supported adapters.</p></div>
+      <div class="steps">
+        <article class="step"><span class="step-icon" aria-hidden="true">01</span><h3>Classify values</h3><p>Use typed keys, classifications and categories. Attach origin and trust metadata when relevant.</p><code>Key&lt;String&gt;</code></article>
+        <article class="step"><span class="step-icon" aria-hidden="true">02</span><h3>Evaluate the policy</h3><p>Resolve a decision for a sink and purpose. Allow, redact, tokenize or deny according to the policy.</p><code>EgressProcessor</code></article>
+        <article class="step"><span class="step-icon" aria-hidden="true">03</span><h3>Use approved output</h3><p>Pass the policy-approved representation into the integration boundary. Denied fields are omitted.</p><code>EgressReport</code></article>
+      </div>
+      <aside class="boundary"><span class="boundary-mark" aria-hidden="true">!</span><p><strong>Application-level enforcement.</strong> Satellite depends on correct classification and explicit integration. It does not intercept unrelated logging, serialization or network calls and does not replace authorization or secrets management. <a href="https://github.com/mikusher/satellite/blob/master/docs/security-model.md">Read the security model.</a></p></aside>
+    </section>
+    <section id="quickstart" class="quickstart section" aria-labelledby="quick-title">
+      <div class="shell quick-grid">
+        <div class="quick-copy"><p class="eyebrow">QUICKSTART</p><h2 id="quick-title">See the policy in action.</h2><p>Run the same example verified by the independent consumer test suite. Requires a JDK (11 or later), Maven and Git.</p><p class="version-note"><strong>2.0.0-SNAPSHOT</strong> · Development preview. No stable 2.x package is published. Start from the source repository.</p><a class="text-link" href="https://github.com/mikusher/satellite/blob/master/verification/src/main/java/io/github/mikusher/verification/Quickstart.java">Inspect the complete Java example <span aria-hidden="true">↗</span></a></div>
+        <div class="terminal">
+          <div class="terminal-header"><span class="traffic-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Terminal</span><span></span></div>
+          <pre tabindex="0" aria-label="Quickstart commands"><code><span class="comment"># Clone the source</span>
+git clone https://github.com/mikusher/satellite.git
+cd satellite
+
+<span class="comment"># Install the local development artifacts</span>
+mvn --batch-mode --no-transfer-progress -DskipTests install
+
+<span class="comment"># Run the verified example</span>
+mvn --batch-mode --no-transfer-progress -f verification/pom.xml -Dtest=QuickstartTest test</code></pre>
+          <div class="terminal-result"><span class="panel-label">EXPECTED EXAMPLE OUTPUT</span><pre tabindex="0"><code>{user.id=user-123, user.email=[REDACTED]}</code></pre></div>
+        </div>
+      </div>
+    </section>
+    <section id="docs" class="shell section" aria-labelledby="docs-title">
+      <div class="section-heading"><p class="eyebrow">DOCUMENTATION</p><h2 id="docs-title">Explore the library.</h2><p>Choose the modules you need. Satellite Data and Egress are independent, with an optional bridge between them.</p></div>
+      <div class="doc-grid">
+        <a class="doc-card" href="https://github.com/mikusher/satellite/blob/master/docs/getting-started.md"><span class="doc-icon" aria-hidden="true">&gt;_</span><h3>Getting started <span aria-hidden="true">↗</span></h3><p>Typed data, policies and integration examples.</p></a>
+        <a class="doc-card" href="https://github.com/mikusher/satellite/blob/master/docs/egress-policy.md"><span class="doc-icon" aria-hidden="true">↔</span><h3>Egress policy <span aria-hidden="true">↗</span></h3><p>Rule matching, purpose and sink restrictions.</p></a>
+        <a class="doc-card" href="https://github.com/mikusher/satellite/blob/master/docs/security-model.md"><span class="doc-icon" aria-hidden="true">◇</span><h3>Security model <span aria-hidden="true">↗</span></h3><p>Classifications, defaults and enforcement limits.</p></a>
+        <a class="doc-card" href="https://github.com/mikusher/satellite/blob/master/docs/architecture.md"><span class="doc-icon" aria-hidden="true">⊞</span><h3>Architecture <span aria-hidden="true">↗</span></h3><p>Seven modules and their integration boundaries.</p></a>
+      </div>
+      <div class="release"><p><strong>Considering adoption?</strong> Review the current release gates and known limitations before deploying.</p><a href="https://github.com/mikusher/satellite/blob/master/docs/release-readiness.md">Release readiness <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="shell contribute" aria-labelledby="contribute-title">
+      <div><p class="eyebrow">OPEN SOURCE</p><h2 id="contribute-title">Help shape Satellite.</h2><p>Building Java services or working in AppSec? Share integration feedback, report a reproducible issue or contribute an improvement.</p></div>
+      <div class="actions"><a class="button primary" href="https://github.com/mikusher/satellite">Explore on GitHub <span aria-hidden="true">↗</span></a><a class="button secondary" href="https://github.com/mikusher/satellite/blob/master/CONTRIBUTING.md">Contribute</a></div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <div class="footer-brand"><img src="assets/logo.svg" width="32" height="32" alt=""><span>Satellite · MIT licensed</span></div>
+    <nav aria-label="Footer navigation"><a href="https://github.com/mikusher/satellite/blob/master/LICENSE">License</a><a href="https://github.com/mikusher/satellite/blob/master/SECURITY.md">Report a vulnerability</a><a href="https://github.com/mikusher/satellite/issues">Issues</a></nav>
+  </footer>
+</body>
 </html>

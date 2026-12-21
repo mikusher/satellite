@@ -4,6 +4,8 @@
 
 [![CI](https://github.com/mikusher/satellite/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/mikusher/satellite/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Java 11+](https://img.shields.io/badge/Java-11%2B-blue.svg)](docs/getting-started.md)
 
+[Project website](https://mikusher.github.io/satellite/) · [Documentation](docs/getting-started.md) · [Quickstart](#quick-start)
+
 **Control what leaves your Java application.** Satellite is an open-source Java library for typed dynamic data and explicit policies at application output boundaries. Define data classifications, then evaluate its permitted representation for a particular sink and purpose before writing logs, traces, JSON, or caller-managed network and storage output.
 
 Two independent capabilities, with an optional bridge:
