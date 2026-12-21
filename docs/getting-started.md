@@ -1,5 +1,7 @@
 # Getting Started with Satellite 2
 
+> Development preview: build the current `2.0.0-SNAPSHOT` from source. For installation and the executable log example, start with the [repository quickstart](../README.md#quick-start). See [release readiness](release-readiness.md) for publication and security gates.
+
 This guide shows Satellite from the simplest use of `SatelliteData` to a complete application-level egress policy.
 
 Every section follows the same pattern:

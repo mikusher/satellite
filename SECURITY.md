@@ -2,13 +2,13 @@
 
 ## Supported code
 
-Satellite 2.x is the active development line. Security fixes should preserve the documented security boundaries and fail-closed behavior.
+Satellite 2.x is the active development line (`2.0.0-SNAPSHOT` at present); it is not a stable published release. Review the [release readiness checklist](docs/release-readiness.md) before adoption. Security fixes should preserve the documented security boundaries and fail-closed behavior.
 
 ## Reporting a vulnerability
 
 Do not open a public issue for a suspected vulnerability.
 
-Use GitHub private vulnerability reporting when available. Include:
+Use [GitHub private vulnerability reporting](https://github.com/mikusher/satellite/security/advisories/new) when available. Include:
 
 - affected module and version/commit;
 - minimal reproduction steps;
@@ -43,7 +43,7 @@ Current guarantees include:
 
 Satellite is not a substitute for authorization, encryption, secrets management, endpoint DLP, consent management or full taint/data-flow analysis.
 
-Classification is application-provided metadata and must be reviewed like any other security policy.
+Classification is application-provided metadata and must be reviewed like any other security policy. Applications must integrate the processor or supported adapters at each relevant boundary; arbitrary logging, serialization and networking outside these paths are not intercepted.
 
 ## Dependency and supply-chain security
 

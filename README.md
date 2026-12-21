@@ -1,40 +1,30 @@
 # Satellite
 
-**Typed dynamic data and policy-controlled egress for Java.**
+![Satellite — typed data and policy-controlled egress for Java](assets/social-preview.svg)
 
-Satellite helps Java applications work with flexible data and decide **what may leave the application** before it reaches logs, traces, JSON, network calls or storage.
+[![CI](https://github.com/mikusher/satellite/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/mikusher/satellite/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Java 11+](https://img.shields.io/badge/Java-11%2B-blue.svg)](docs/getting-started.md)
 
-Use the parts you need:
+**Control what leaves your Java application.** Satellite is an open-source Java library for typed dynamic data and explicit policies at application output boundaries. Define data classifications, then evaluate its permitted representation for a particular sink and purpose before writing logs, traces, JSON, or caller-managed network and storage output.
 
-- **Satellite Data** — dynamic data with typed access and optional definitions.
-- **Satellite Egress** — classify values and enforce `ALLOW`, `REDACT`, `TOKENIZE` or `DENY`.
-- **Bridge** — optionally move `SatelliteData` into the Egress model.
+Two independent capabilities, with an optional bridge:
 
-> Satellite 2.x · Java 11 baseline · tested on Java 11, 17 and 21.
+- **Satellite Data:** flexible data with typed retrieval and optional definitions.
+- **Satellite Egress:** policy evaluation with `ALLOW`, `REDACT`, `TOKENIZE` and `DENY` decisions, plus adapters for SLF4J, Jackson and OpenTelemetry.
 
-## Why?
-
-Sensitive data often leaks at application boundaries.
-
-Satellite makes that boundary explicit:
-
-```text
-application data
-      |
-      v
-EgressEnvelope
-      |
-      v
-policy: value + sink + purpose + origin + trust
-      |
-      v
-ALLOW / REDACT / TOKENIZE / DENY
-      |
-      v
-approved output
-```
+> **Development preview:** the current 2.x code uses `2.0.0-SNAPSHOT`. Build from source; there is no published stable 2.x release. See the [release readiness checklist](docs/release-readiness.md) before production adoption.
 
 ## Quick start
+
+The example below sends synthetic data to a log policy. A public ID passes through, an email is redacted, and a credential is omitted.
+
+```bash
+git clone https://github.com/mikusher/satellite.git
+cd satellite
+mvn --batch-mode --no-transfer-progress -DskipTests install
+mvn --batch-mode --no-transfer-progress -f verification/pom.xml -Dtest=QuickstartTest test
+```
+
+Requires JDK 11 or later and Maven. The [complete executable example](verification/src/main/java/io/github/mikusher/verification/Quickstart.java) is wired into the external-consumer test suite.
 
 Define what each value means:
 
@@ -57,7 +47,7 @@ Create an envelope and process it for a log:
 EgressEnvelope envelope = EgressEnvelope.builder()
         .put(userId, "user-123")
         .put(email, "user@example.com")
-        .put(token, "very-secret-token")
+        .put(token, "example-token")
         .build();
 
 EgressReport report =
@@ -81,7 +71,7 @@ user.email -> REDACT
 auth.token -> DENY
 ```
 
-The credential never enters the approved output.
+For this envelope, sink and policy, the credential is absent from the approved output. Applications must use that output at their boundary; Satellite does not intercept unrelated log statements, serialization or network calls.
 
 ## Allow one specific use
 
@@ -119,7 +109,7 @@ boolean active = data.getBoolean("active");
 
 Use `DataDefinition` when fields need structure, defaults or required values.
 
-## Safe integrations
+## Egress adapters
 
 ```java
 Slf4jEgressLogger.secure(logger);
@@ -139,7 +129,19 @@ Custom processors remain available when you need your own policies, redactors or
 | `RESTRICTED` | deny unless explicitly authorized |
 | `CREDENTIAL` / `SECRET` | deny |
 
-Satellite also fails closed when no policy matches or evaluation fails, requires sink + purpose for positive rules, blocks raw sensitive values in observability, and **rejects raw unclassified nested objects**. Denied values never enter approved output.
+The Egress processor fails closed when no rule matches or policy evaluation fails, requires sink and purpose for positive rules, and rejects raw unclassified nested objects. The observability guardrails prevent raw sensitive values from being emitted through the supported path. These controls depend on correct classification and integration; see the [security model](docs/security-model.md) for boundaries and limitations.
+
+## How the boundary works
+
+```mermaid
+flowchart LR
+    A[Classified envelope] --> B[Policy and processor]
+    B --> C[Approved output]
+    B --> D[Decision metadata]
+    C --> E[Caller or adapter]
+```
+
+The policy decision uses the value's classification and metadata alongside the target sink and purpose. Satellite is an application library, not network interception, automatic taint tracking or a substitute for authorization.
 
 ## Modules
 
@@ -172,6 +174,10 @@ mvn --batch-mode --no-transfer-progress verify
 
 Satellite 2.x is under active development.
 
+## Contribute
+
+Feedback from Java, AppSec and platform engineers is welcome. Share a small synthetic example, the expected behavior and your environment in an [issue](https://github.com/mikusher/satellite/issues/new). See [Contributing](CONTRIBUTING.md) for local checks and [Security](SECURITY.md) for private vulnerability reporting.
+
 ## License
 
-MIT
+[MIT](LICENSE)
