@@ -17,11 +17,11 @@ A stable release must meet the conditions in [release readiness](release-readine
 
 ## Security evidence: required before publishing
 
-The normal GitHub `Dependency Review` job may display success **without running the review**, because it skips when the Dependency Graph SBOM endpoint is not available. A recent workflow returned HTTP **404**, so dependency vulnerability coverage is **not verified**.
+The normal GitHub `Dependency Review` job may display success **without running the review**, because it skips when the Dependency Graph SBOM cannot be generated. Earlier runs returned HTTP **404** using the retired synchronous SBOM API. The new asynchronous probe must complete successfully before the review runs; a skipped review is not verified coverage.
 
 Run the [Release security preflight](../.github/workflows/release-security-preflight.yml) manually against the intended release commit **before authorizing the release**. The same verification is also reused by the Maven publishing workflow and is now a required predecessor of its `publish` job. It fails if:
 
-- the GitHub Dependency Graph endpoint is unavailable;
+- asynchronous SBOM generation cannot be verified (including API errors or a polling timeout);
 - Dependabot open alerts cannot be retrieved with the workflow token;
 - the response is malformed or cannot be fully examined;
 - any open critical/high Dependabot alert exists.
