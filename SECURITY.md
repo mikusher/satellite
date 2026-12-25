@@ -2,7 +2,7 @@
 
 ## Supported code
 
-Satellite 2.x is the active development line (`2.0.0-SNAPSHOT` at present); it is not a stable published release. Review the [release readiness checklist](docs/release-readiness.md) before adoption. Security fixes should preserve the documented security boundaries and fail-closed behavior.
+Satellite 2.x is the active development line (`2.0.0-rc.1` candidate); it is not a stable published release. Review the [release readiness checklist](docs/release-readiness.md) before adoption. Security fixes should preserve the documented security boundaries and fail-closed behavior.
 
 ## Reporting a vulnerability
 

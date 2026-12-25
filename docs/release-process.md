@@ -1,6 +1,6 @@
 # Satellite 2 — controlled release process
 
-Satellite 2 is currently at `2.0.0-SNAPSHOT`. **No release has been approved or published by this work.**
+Satellite 2 is preparing the pre-stable `2.0.0-rc.1` candidate. **No release has been approved or published by this work.**
 
 The artifacts are configured for **GitHub Packages** (`https://maven.pkg.github.com/mikusher/satellite`). There is no Maven Central publication workflow and no Maven Central availability guarantee.
 
@@ -52,7 +52,7 @@ The GitHub Actions workflow [Release candidate dry run](../.github/workflows/rel
 It operates only in the temporary CI checkout:
 
 ```text
-2.0.0-SNAPSHOT source
+Source checkout (snapshot or candidate)
        |
        v
 set temporary candidate version 2.0.0-rc.1

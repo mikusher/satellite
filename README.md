@@ -13,7 +13,7 @@ Two independent capabilities, with an optional bridge:
 - **Satellite Data:** flexible data with typed retrieval and optional definitions.
 - **Satellite Egress:** policy evaluation with `ALLOW`, `REDACT`, `TOKENIZE` and `DENY` decisions, plus adapters for SLF4J, Jackson and OpenTelemetry.
 
-> **Development preview:** the current 2.x code uses `2.0.0-SNAPSHOT`. Build from source; there is no published stable 2.x release. See the [release readiness checklist](docs/release-readiness.md) before production adoption.
+> **Development preview:** the current 2.x code uses the pre-stable candidate `2.0.0-rc.1`. Build from source; no stable 2.x release is available. See the [release readiness checklist](docs/release-readiness.md) before production adoption.
 
 ## Quick start
 
