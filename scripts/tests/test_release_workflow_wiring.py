@@ -29,7 +29,17 @@ class ReleaseSecurityWiringTest(unittest.TestCase):
         self.assertIn("workflow_dispatch:", content)
         self.assertIn("security-events: read", content)
         self.assertIn("scripts/check_dependabot_alerts.py", content)
+        self.assertIn("scripts/check_dependency_graph.py", content)
+        self.assertNotIn("/dependency-graph/sbom", content)
         self.assertNotIn("mvn deploy", content)
+
+    def test_dependency_review_uses_async_graph_probe(self):
+        content = (ROOT / ".github/workflows/dependency-review.yml").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("scripts/check_dependency_graph.py", content)
+        self.assertNotIn("/dependency-graph/sbom", content)
+        self.assertIn("steps.dependency-graph.outputs.enabled == 'true'", content)
 
 
 if __name__ == "__main__":
