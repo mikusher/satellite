@@ -44,6 +44,10 @@ adapters, the optional strict bridge and parser hardening.
 
 Do not treat draft claims as independently audited security guarantees.
 
+## Refresh on 2026-12-25
+
+This proposal incorporates `master` at `46ff159766cdcdc0d524f62d56908878ae3c646f` (including the OSS relaunch and GitHub Pages landing page). The existing [master CI](https://github.com/mikusher/satellite/actions/runs/50735562531), [CodeQL](https://github.com/mikusher/satellite/actions/runs/50735562605) and [Pages deployment](https://github.com/mikusher/satellite/actions/runs/50735560406) passed on that baseline. These runs are baseline evidence, not proof on the refreshed candidate. The earlier candidate dry run passed on `88bd6fbf`; fresh candidate CI and staging verification are required. No stable release or remote registry verification is inferred.
+
 ## Validation before approval
 
 - Java 11/17/21 reactor CI on the exact proposed commit.

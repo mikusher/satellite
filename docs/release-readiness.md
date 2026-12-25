@@ -26,7 +26,7 @@ Validate what can be verified without modifying runtime behavior:
 | External consumer compiles and tests Java 11 / 21 | **Verified on PR #46** | The standalone Maven project compiled and passed all four JUnit tests on Java 11 and 21 after correcting an inaccurate JSON expectation |
 | Reproducible microbenchmark baseline | **Initial diagnostic run captured** | [JMH workflow run](https://github.com/mikusher/satellite/actions/runs/38090940750), Java 21, raw JSON artifact, see preliminary timings below |
 | Logback / OpenTelemetry SDK / local HTTP boundaries | **Verified in PR #47 CI** | Independent Java 11/21 tests capture Logback events, SDK-exported spans and real HTTP requests to a loopback server; remote collectors and production gateways remain unverified |
-| Version and artifact publication | **Blocked intentionally** | POM is `2.0.0-SNAPSHOT` and no GitHub Release is published; release workflow now checks the Git tag against every module POM and has no manual publish dispatch |
+| Version and artifact publication | **Blocked intentionally** | At the October baseline, POM was `2.0.0-SNAPSHOT`; no GitHub Release was published; release workflow now checks the Git tag against every module POM and has no manual publish dispatch |
 | Local Maven file-repository consumer smoke | **Verified on PR #48** | [Candidate workflow run 38092753055](https://github.com/mikusher/satellite/actions/runs/38092753055) completed successfully; separate clean Maven consumer resolved all staged artifacts, and SHA-256 inventory was uploaded | 
 | Distribution channel | Identified, not published | `distributionManagement` points to GitHub Packages; do not claim Maven Central availability |
 | Supply chain | **Blocked: Dependency Graph unavailable** | PR #50 Dependency Review job returned success **but skipped the actual review step**: SBOM availability check returned HTTP 404. Java library patches were merged in #49 and tested by the other gates; that does **not** establish vulnerability-review coverage. Enable the graph/alerts and pass the separate release security preflight. |
@@ -117,6 +117,6 @@ Before a release, enable/configure **Dependency Graph** and **Dependabot alerts*
 
 ## Current decision
 
-**NO-GO for public stable release**, independently of tests going green, while the version remains a snapshot and production/distribution validations remain incomplete.
+**NO-GO for public stable release**, independently of tests going green, while the candidate is pre-stable and production/distribution validations remain incomplete.
 
 This report makes the uncertainty explicit. The new live-boundary integrations and candidate dry run remove some testing gaps, but do **not** remove publication/version approval, real external-infrastructure and artifact-distribution blockers.

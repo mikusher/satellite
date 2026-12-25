@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-labelledby="title desc">
+<title id="title">Satellite</title><desc id="desc">Typed data and application egress policies for Java.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#081322"/><stop offset="1" stop-color="#122b40"/></linearGradient></defs>
+<rect width="1280" height="640" rx="0" fill="url(#bg)"/>
+<g fill="none" stroke="#24435c" stroke-width="1"><circle cx="1065" cy="168" r="218"/><circle cx="1065" cy="168" r="290"/><circle cx="1065" cy="168" r="364"/></g>
+<g transform="translate(960 64) scale(1.45)"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="80" cy="80" r="44" stroke="#356584" stroke-width="2"/><ellipse cx="80" cy="80" rx="67" ry="26" transform="rotate(-34 80 80)" stroke="#38bdf8" stroke-width="3"/><path d="M80 49 105 60V80C105 96 94 109 80 116 66 109 55 96 55 80V60Z" fill="#0b182a" stroke="#e6f4ff" stroke-width="3"/><path d="m67 81 9 9 17-21" stroke="#38bdf8" stroke-width="4"/><circle cx="132" cy="45" r="6" fill="#38bdf8" stroke="#0b182a" stroke-width="2"/></g></g>
+<g font-family="DejaVu Sans, sans-serif"><text x="74" y="145" font-size="66" font-weight="bold" letter-spacing="3" fill="#f3f8fc">SATELLITE</text>
+<text x="78" y="216" font-size="39" font-weight="bold" fill="#e0f2fe">Control what leaves</text><text x="78" y="265" font-size="39" font-weight="bold" fill="#e0f2fe">your Java application.</text>
+<text x="80" y="320" font-size="24" fill="#a5c5d8">Typed data · policy-controlled egress</text>
+<rect x="76" y="382" width="1128" height="140" rx="16" fill="#091827" stroke="#315570"/>
+<g font-family="DejaVu Sans Mono, monospace" font-size="23"><text x="110" y="429" fill="#a5c5d8">user.id</text><text x="110" y="474" fill="#67e8a7">ALLOW</text><text x="490" y="429" fill="#a5c5d8">user.email</text><text x="490" y="474" fill="#fbbf24">REDACT</text><text x="865" y="429" fill="#a5c5d8">auth.token</text><text x="865" y="474" fill="#fda4af">DENY</text></g>
+<path d="M450 411v82M825 411v82" stroke="#315570"/><text x="80" y="580" font-size="23" fill="#a5c5d8">Open source · MIT · Java 11+</text><text x="1200" y="580" text-anchor="end" font-size="23" fill="#a5c5d8">github.com/mikusher/satellite</text></g></svg>
